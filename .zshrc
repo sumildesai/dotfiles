@@ -104,6 +104,11 @@ alias tf="terraform"
 alias glog="(git log --oneline --decorate --all --graph)"
 alias ghash="git rev-parse --short HEAD | pbcopy | echo 'copied latest commit hash'"
 
+take() {
+    mkdir -p "${1}"
+    cd "${1}"
+}
+
 eval $(thefuck --alias gah) 
 
   # Set pure ZSH as a prompt
