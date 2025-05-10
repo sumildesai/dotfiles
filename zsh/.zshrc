@@ -1,6 +1,8 @@
 # If you come from bash you might have to change your $PATH.
 # export PATH=$HOME/bin:/usr/local/bin:$PATH
 
+eval "$(/Users/sumildesai/Documents/homebrew/bin/brew shellenv)"
+
 # Path to your oh-my-zsh installation.
 export ZSH="/Users/sumildesai/.oh-my-zsh"
 
@@ -103,6 +105,9 @@ alias k="kubectl"
 alias tf="terraform"
 alias glog="(git log --oneline --decorate --all --graph)"
 alias ghash="git rev-parse --short HEAD | pbcopy | echo 'copied latest commit hash'"
+
+alias startOllama='/Users/sumildesai/dotfiles/scripts/startOllama.sh'
+alias stopOllama='/Users/sumildesai/dotfiles/scripts/stopOllama.sh'
 
 take() {
     mkdir -p "${1}"
