@@ -102,7 +102,10 @@ source $ZSH/oh-my-zsh.sh
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 alias k="kubectl"
+complete -F __start_kubectl k
 alias tf="terraform"
+alias tfaa="terraform apply --auto-approve"
+alias tfdd="terraform destroy --auto-approve"
 alias glog="(git log --oneline --decorate --all --graph)"
 alias ghash="git rev-parse --short HEAD | pbcopy | echo 'copied latest commit hash'"
 
