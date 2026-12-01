@@ -1,10 +1,10 @@
 # If you come from bash you might have to change your $PATH.
 # export PATH=$HOME/bin:/usr/local/bin:$PATH
 
-eval "$(/Users/sumildesai/Documents/homebrew/bin/brew shellenv)"
+eval "$(/opt/homebrew/bin/brew shellenv)"
 
 # Path to your oh-my-zsh installation.
-export ZSH="/Users/sumildesai/.oh-my-zsh"
+export ZSH="$HOME/.oh-my-zsh"
 
 # Set name of the theme to load --- if set to "random", it will
 # load a random theme each time oh-my-zsh is loaded, in which case,
@@ -109,8 +109,9 @@ alias tfdd="terraform destroy --auto-approve"
 alias glog="(git log --oneline --decorate --all --graph)"
 alias ghash="git rev-parse --short HEAD | pbcopy | echo 'copied latest commit hash'"
 
-alias startOllama='/Users/sumildesai/dotfiles/scripts/startOllama.sh'
-alias stopOllama='/Users/sumildesai/dotfiles/scripts/stopOllama.sh'
+alias startOllama='$HOME/dotfiles/scripts/startOllama.sh'
+alias stopOllama='$HOME/dotfiles/scripts/stopOllama.sh'
+alias dashboard='cd ~/household/household-dashboard && nohup npm start > dashboard.log 2>&1 < /dev/null &'
 
 take() {
     mkdir -p "${1}"
@@ -122,3 +123,12 @@ eval $(thefuck --alias gah)
   # Set pure ZSH as a prompt
   autoload -U promptinit; promptinit
   prompt pure
+
+# OpenClaw completion
+[ -f "$HOME/.openclaw/completions/openclaw.zsh" ] && source "$HOME/.openclaw/completions/openclaw.zsh"
+
+# User-local binaries
+export PATH="$HOME/.local/bin:$PATH"
+
+# Machine-specific overrides (not tracked in dotfiles)
+[ -f "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"
