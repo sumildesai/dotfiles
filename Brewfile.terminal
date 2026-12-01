@@ -1,0 +1,7 @@
+# Terminal essentials for bootstrap.sh
+brew "git"
+brew "stow"
+brew "pure"
+brew "thefuck"
+brew "tmux"
+cask "ghostty"
