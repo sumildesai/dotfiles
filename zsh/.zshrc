@@ -109,8 +109,6 @@ alias tfdd="terraform destroy --auto-approve"
 alias glog="(git log --oneline --decorate --all --graph)"
 alias ghash="git rev-parse --short HEAD | pbcopy | echo 'copied latest commit hash'"
 
-alias startOllama='$HOME/dotfiles/scripts/startOllama.sh'
-alias stopOllama='$HOME/dotfiles/scripts/stopOllama.sh'
 alias dashboard='cd ~/household/household-dashboard && nohup npm start > dashboard.log 2>&1 < /dev/null &'
 
 take() {

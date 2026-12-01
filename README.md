@@ -19,20 +19,27 @@ GNU Stow is a symlink farm manager that makes it easy to manage your dotfiles by
 	cd dotfiles
 	```
 
-3. **Stow a package** (e.g., for zsh or tmux):
+3. **Stow the packages** (each folder mirrors its location under `~`):
 	```sh
-	stow zsh
-	stow tmux
+	stow zsh vim tmux ghostty
 	```
-	This will create symlinks for the configuration files in your home directory (e.g., `~/.zshrc`, `~/.tmux.conf`).
+	| Package | Links |
+	|---|---|
+	| `zsh` | `~/.zshrc` |
+	| `vim` | `~/.vimrc` |
+	| `tmux` | `~/.config/tmux/tmux.conf` |
+	| `ghostty` | `~/.config/ghostty/config` |
 
-4. **Unstow a package** (to remove symlinks):
+	Not stowed: `rectangle/RectangleConfig.json` (import in Rectangle → Settings → Import) and `scripts/` (machine-specific helpers).
+
+4. **Prerequisites not managed here:** [oh-my-zsh](https://ohmyz.sh), `brew install pure thefuck stow`, and for tmux plugins:
 	```sh
-	stow -D zsh
-	stow -D tmux
+	git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm   # then prefix + I inside tmux
 	```
 
-Repeat for any other configuration directories as needed.
+5. **Machine-specific settings** go in `~/.zshrc.local` (sourced by `.zshrc`, not tracked).
+
+6. **Unstow a package:** `stow -D <package>`
 
 ---
 
